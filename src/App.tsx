@@ -1,13 +1,11 @@
-import { useQuery } from "@tanstack/react-query"
-import { getWeather } from "./api"
+import { BrowserRouter } from "react-router-dom"
+import Layout from "./components/layout"
 
 const App = () => {
-  const {data} = useQuery({
-    queryKey: ['weather'],
-    queryFn: () => getWeather({lat: 37.7749, lon: -122.4194}),
-  })
   return <>
-    {JSON.stringify(data)}
+    <BrowserRouter>
+      <Layout></Layout>
+    </BrowserRouter>
   </>
 }
 

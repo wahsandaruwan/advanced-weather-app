@@ -1,12 +1,18 @@
-import { BrowserRouter } from "react-router-dom"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Layout from "./components/layout"
 import { ThemeProvider } from "./context/theme-provider"
+import { WeatherDashboard, IndividualCity } from "./pages"
 
 const App = () => {
   return <>
     <BrowserRouter>
-    <ThemeProvider>
-      <Layout>Hello</Layout>
+    <ThemeProvider defaultTheme="dark">
+      <Layout>
+        <Routes>
+          <Route path="/" element={<WeatherDashboard />} />
+          <Route path="/individual-city/:cityName" element={<IndividualCity />} /> 
+        </Routes>
+      </Layout>
     </ThemeProvider>
     </BrowserRouter>
   </>
